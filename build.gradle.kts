@@ -6,8 +6,8 @@ plugins {
 	java
 	`maven-publish`
 
-	kotlin("jvm") version "1.9.24"
-	kotlin("plugin.serialization") version "1.9.24"
+	kotlin("jvm") version "2.2.20"
+	kotlin("plugin.serialization") version "2.2.20"
 
 	alias(libs.plugins.fabric.loom)
 
@@ -20,7 +20,7 @@ base.archivesName.set(archivesBaseName + minecraftVersion)
 val version: String by project
 group = "amerebagatelle.github.io"
 
-val javaVersion = 21
+val javaVersion = 17
 
 repositories {
 	maven(
@@ -58,10 +58,10 @@ dependencies {
 }
 
 tasks {
-	withType<KotlinCompile> {
-		kotlinOptions {
-			jvmTarget = javaVersion.toString()
-			languageVersion = rootProject.libs.plugins.kotlin.get().version.requiredVersion.substringBeforeLast(".")
+	withType<KotlinCompile>().configureEach {
+		compilerOptions {
+			jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(javaVersion.toString()))
+			languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.fromVersion(rootProject.libs.plugins.kotlin.get().version.requiredVersion.substringBeforeLast(".")))
 		}
 	}
 
@@ -118,15 +118,14 @@ java {
 	targetCompatibility = JavaVersion.toVersion(javaVersion)
 }
 
-val sourceJar = task("sourceJar", Jar::class) {
+val sourceJar = tasks.register<Jar>("sourceJar") {
 	dependsOn(tasks["classes"])
 	archiveClassifier.set("source")
 	from(sourceSets.main.get().allSource)
 }
 
-val javadoc = task("javadocJar", Jar::class) {
+val javadocJar = tasks.register<Jar>("javadocJar") {
 	archiveClassifier.set("javadoc")
-	from(tasks.javadoc)
 	from(tasks.javadoc)
 }
 

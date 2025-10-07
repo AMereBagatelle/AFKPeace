@@ -53,8 +53,7 @@ fun connectToServer(target: ServerData) =
         Minecraft.getInstance(),
         ServerAddress.parseString(target.ip),
         target,
-        false,
-        null
+        false
     )
 
 fun disconnectFromServer(reason: Component) {
