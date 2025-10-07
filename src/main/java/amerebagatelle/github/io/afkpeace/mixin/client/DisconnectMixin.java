@@ -28,7 +28,7 @@ public class DisconnectMixin {
             return;
         }
         if (!(AFKPeaceConfigManager.INSTANCE.getConfig().getToggles().getReconnectEnabled() || AFKManager.reconnectOverride())) return;
-        if (reason.toString().contains("multiplayer.disconnect.kicked")) return;
+        if (reason.getString().contains("multiplayer.disconnect.kicked")) return;
 
         ServerData target = AFKPeaceClient.currentServerEntry;
         if (!ConnectionManagerKt.isDisconnecting) {
